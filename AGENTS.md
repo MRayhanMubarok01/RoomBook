@@ -184,6 +184,18 @@ Tag development boleh `roombook-web:member3` dan `roombook-web:member4`. Tag fin
 - `kubectl apply` ulang manifest yang sama aman. Apply dua versi berbeda secara bersamaan membuat versi terakhir menang.
 - Simpan bukti verifikasi di `evidence/<member>/`. Bersihkan token atau password dari screenshot sebelum commit.
 
+## CI dan CD
+
+CI berjalan di GitHub-hosted runner pada pull request dan push ke `main`, `nisko/dev`, serta `nisko/cluster`. CI memeriksa sintaks YAML dan invariant manifest, termasuk `replicas: 2`, `podAntiAffinity`, probe, dan aturan port 3306.
+
+CD hanya berjalan manual lewat `workflow_dispatch` dengan input `APPLY`. Runner self-hosted `cc2` menjalankannya. Hanya akun `NiskoDT` yang boleh memicu. CD tidak meng-apply `01-secret.yaml` karena nilai aslinya dikelola manual di kluster.
+
+Untuk memicu deploy:
+
+```bash
+gh workflow run cd.yml -f confirm=APPLY
+```
+
 ## Gaya tulis
 
 Tulis singkat dan konkret. Hindari em dash, emoji, kata berlebihan, dan klaim tanpa bukti. Angka yang ditulis harus berasal dari perintah yang benar-benar dijalankan.
