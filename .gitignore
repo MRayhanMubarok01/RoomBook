@@ -1,5 +1,6 @@
 .opencode/
 .kube/
+.ssh/
 *.kubeconfig
 kubeconfig-*.yaml
 *.tar
