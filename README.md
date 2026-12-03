@@ -43,8 +43,8 @@ ssh -o BatchMode=yes ifcc2@cc2cp 'kubectl get nodes -o wide'
 Port-forward untuk dibuka di browser, tanpa kubeconfig lokal:
 
 ```bash
-ssh -L 8080:127.0.0.1:8080 ifcc2@cc2cp \
-  "kubectl -n roombook port-forward svc/roombook-web 8080:80"
+ssh -L 8080:127.0.0.1:8080 ifcc2@cc2 \
+  "kubectl -n roombook port-forward svc/roombook-web-svc 8080:80"
 ```
 
 Lalu buka `http://localhost:8080`.
