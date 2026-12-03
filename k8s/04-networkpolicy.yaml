@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: roombook-db-allow-web
+  namespace: roombook
+spec:
+  podSelector:
+    matchLabels:
+      app: roombook-db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: roombook-web
+      ports:
+        - protocol: TCP
+          port: 3306

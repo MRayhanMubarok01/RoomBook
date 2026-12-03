@@ -1,0 +1,32 @@
+Fase 0 verification, 2026-12-03
+
+cc2:
+  Tailscale SSH passwordless: OK, hostname cc2, Tailscale IP 100.122.25.0
+  kubectl: MISSING
+  nc: /usr/bin/nc
+  curl: /usr/bin/curl
+  podman: MISSING
+
+cc2cp:
+  Tailscale SSH passwordless: OK
+  podman images: docker.io/library/roombook-web:latest, docker.io/library/python:3.12-alpine
+  Catatan: roombook-web:latest adalah sisa build lama, bukan image final. Akan dibangun ulang dari main.
+  kubectl get nodes: 3 node Ready
+
+cc2wk1:
+  Tailscale SSH passwordless: OK, hostname cc2wk1
+  Imagenginx terlihat dipakai di namespace default dan uts-g02
+
+cc2wk2:
+  Tailscale SSH passwordless: OK, hostname cc2wk2
+  Image bitnamilegacy/mariadb:11.4.6-debian-12-r0 dipakai di namespace saas-lab
+
+StorageClass:
+  NAME         PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEXPANSION
+  local-path   rancher.io/local-path   Delete          WaitForFirstConsumer   false
+  local-path-provisioner-85d9db4886-gfbbj Running di cc2wk1
+
+Kesimpulan:
+  kubectl perlu dipasang di cc2 sebelum port-forward dijalankan dari bastion.
+  Sementara itu, kubectl tersedia di cc2cp.
+  registry docker.io reachable dari node, jadi nginx:alpine bisa ditarik saat deploy nanti.

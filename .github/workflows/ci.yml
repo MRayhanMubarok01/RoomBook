@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - nisko/dev
+      - nisko/cluster
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate YAML
+        run: |
+          python -m pip install --quiet pyyaml
+          python - <<'PY'
+          import glob
+          import yaml
+
+          files = glob.glob("k8s/*.yaml") + glob.glob(".github/workflows/*.yml")
+          for path in files:
+              with open(path, encoding="utf-8") as handle:
+                  list(yaml.safe_load_all(handle))
+              print("ok", path)
+          PY
+      - name: Check cluster invariants
+        run: |
+          grep -q 'replicas: 2' k8s/02-deployment-web.yaml
+          grep -q 'podAntiAffinity' k8s/02-deployment-web.yaml
+          grep -q 'readinessProbe' k8s/02-deployment-web.yaml
+          grep -q 'livenessProbe' k8s/02-deployment-web.yaml
+          grep -q 'app: roombook-web' k8s/04-networkpolicy.yaml
+          grep -q 'port: 3306' k8s/04-networkpolicy.yaml

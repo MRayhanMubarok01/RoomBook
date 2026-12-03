@@ -1,0 +1,28 @@
+Fase 3 lanjutan, 2026-12-03
+
+Masalah:
+  Pod lama Terminating, pod baru Pending.
+  Event kubelet: calico-cni-plugin tidak bisa get clusterinformations.
+  ClusterRole calico-cni-plugin dari manifest resmi tidak punya rule untuk CRD tersebut.
+
+Perbaikan yang dijalankan:
+  kubectl patch clusterrole calico-cni-plugin --type=json -p '[{"op":"add","path":"/rules/-","value":{"apiGroups":["crd.projectcalico.org"],"resources":["clusterinformations"],"verbs":["get","list","watch"]}}]'
+  Hasil: clusterrole.rbac.authorization.k8s.io/calico-cni-plugin patched
+
+Pemulihan pod:
+  kubectl -n roombook delete pod -l app=roombook-web --grace-period=0 --force
+  deployment "roombook-web" successfully rolled out
+  roombook-web-5674955669-fg6xm 1/1 Running cc2wk1 10.244.1.2
+  roombook-web-5674955669-vdblt 1/1 Running cc2wk2 10.244.2.2
+
+Uji NetworkPolicy:
+  Target pod np-db dengan label app=roombook-db, listener pada port 3306, IP 10.244.2.3
+  Pod np-client dengan label app=np-client
+  Dari pod app=roombook-web: echo hello | timeout 5 nc -w 3 10.244.2.3 3306 -> rc=0
+  Dari pod app=np-client: echo hello | timeout 5 nc -w 3 10.244.2.3 3306 -> rc=1
+
+Kesimpulan: NetworkPolicy mengizinkan hanya pod berlabel app=roombook-web ke port 3306. Pod lain ditolak.
+
+Catatan: mode KDD Calico tidak mengekspos WorkloadEndpoint sebagai CRD yang bisa di-query dengan kubectl get workloadendpoints. Felix menghitung endpoint dari pod. Pembuktian enforcement memakai uji koneksi di atas.
+
+Pod uji np-db dan np-client sudah dihapus.

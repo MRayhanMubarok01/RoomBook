@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: roombook-image-loader
+  namespace: roombook
+spec:
+  selector:
+    matchLabels:
+      app: roombook-image-loader
+  template:
+    metadata:
+      labels:
+        app: roombook-image-loader
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values:
+                      - cc2wk1
+                      - cc2wk2
+      containers:
+        - name: loader
+          image: alpine:3.20
+          command: ["sleep", "3600"]
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: hostroot
+              mountPath: /hostroot
+      volumes:
+        - name: hostroot
+          hostPath:
+            path: /
+            type: Directory
