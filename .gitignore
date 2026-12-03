@@ -9,5 +9,3 @@ __pycache__/
 .ruff_cache/
 .venv/
 node_modules/
-evidence/*/
-!evidence/.gitkeep

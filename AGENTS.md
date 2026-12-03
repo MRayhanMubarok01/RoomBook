@@ -13,6 +13,61 @@ Instruksi untuk agent dan anggota tim yang bekerja di repo RoomBook.
 
 Aturan branch: jangan commit langsung ke `main`. Buat PR, lalu Anggota 1 yang merge. Namespace bersama `roombook` hanya di-apply oleh Anggota 1 setelah merge. Anggota lain boleh menguji di namespace sendiri.
 
+## Kolaborasi dan alur PR
+
+Alur resmi untuk Anggota 1:
+
+1. Kerja dilakukan di `nisko/cluster`.
+2. Buat PR dengan source `nisko/cluster` dan target `nisko/dev`. Setelah disetujui, PR ini di-merge ke `nisko/dev`.
+3. Setelah `nisko/dev` berisi pekerjaan tersebut, buat PR kedua dengan source `nisko/cluster` dan target `main`.
+4. PR ke `main` belum di-merge sampai manifest cluster terverifikasi di Fase 3 dan Anggota 1 memberi persetujuan.
+5. Anggota lain membuat PR dari branch mereka ke `main`. Anggota 1 yang me-merge.
+
+GitHub PR memerlukan head branch yang sudah tersedia di remote. Branch yang hanya ada di lokal tidak bisa menjadi source PR. Karena itu `nisko/cluster` harus di-push saat PR dibuat. Setelah PR selesai, branch remote bisa dihapus manual oleh pemilik repo.
+
+Status collaborator saat ini:
+
+- `Rasyid02` aktif sebagai Anggota 2 dengan izin write.
+- Username GitHub Anggota 3 dan Anggota 4 masih diperlukan.
+
+Sementara `kubectl` belum terpasang di `cc2`, jalankan perintah kluster dari `cc2cp`.
+
+## Kerja parallel tanpa saling menimpa
+
+Anggota boleh bekerja bersamaan karena pemisahnya ada tiga: branch, file, dan namespace.
+
+Tiap anggota membuat branch sendiri:
+
+```bash
+git fetch origin
+git checkout -b member2/db origin/nisko/dev
+git push -u origin member2/db
+```
+
+Ganti nama branch menjadi `member3/api` atau `member4/ui` sesuai tugas. Sampai PR ke `main` di-merge, branch dari `origin/nisko/dev` lebih aman karena dokumen bersama sudah ada di sana. Setelah `main` diperbarui, branch baru cukup dari `origin/main`.
+
+Pemisahan file:
+
+- Anggota 2: `init.sql`, Secret, PVC, StatefulSet DB
+- Anggota 3: `app/`, `Dockerfile`, `requirements.txt`
+- Anggota 4: template HTML/CSS/JS, dokumentasi arsitektur
+- Anggota 1: `k8s/00` sampai `04`, `scripts/`, README infrastruktur
+
+Jika dua anggota mengubah file yang sama, konflik diselesaikan di GitHub PR, bukan di kluster.
+
+Pemisahan namespace untuk uji:
+
+```bash
+ssh -o BatchMode=yes ifcc2@cc2cp 'kubectl create namespace roombook-db-test'
+ssh -o BatchMode=yes ifcc2@cc2cp 'kubectl -n roombook-db-test apply -f k8s/'
+```
+
+Anggota 2 memakai `roombook-db-test`, Anggota 3 `roombook-api-test`, Anggota 4 `roombook-ui-test`. Nama resource yang sama dibolehkan di namespace berbeda. Namespace bersama `roombook` hanya diakses oleh Anggota 1 setelah PR di-merge.
+
+Branch hanya mengubah file. Yang mengubah kluster adalah `kubectl apply`, `kubectl delete`, dan `kubectl rollout`. Satu penanggung jawab deploy menjalankan perintah itu agar tidak ada dua versi manifest yang saling menimpa.
+
+Bukti verifikasi disimpan di `evidence/<nama-anggota>/`.
+
 ## Akses kluster lewat Tailscale
 
 Semua host berada di tailnet yang sama. SSH passwordless berjalan memakai identitas Tailscale, bukan password atau SSH key tambahan. Gunakan `-o BatchMode=yes` supaya tidak ada prompt interaktif.
