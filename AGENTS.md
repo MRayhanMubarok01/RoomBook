@@ -128,7 +128,7 @@ kubectl get nodes -o wide
 kubectl -n roombook get pods -o wide
 kubectl -n roombook get pvc
 kubectl -n roombook get svc
-kubectl -n roombook get networkpolicy
+kubectl -n roombook get networkpolicies.networking.k8s.io
 kubectl -n roombook logs -l app=roombook-web --tail=100
 kubectl -n roombook delete pod -l app=roombook-web
 kubectl -n roombook rollout status deployment/roombook-web
@@ -142,6 +142,8 @@ ssh -L 8080:127.0.0.1:8080 ifcc2@cc2 \
 ```
 
 Lalu buka `http://localhost:8080`.
+
+Calico menambahkan CRD `networkpolicies.crd.projectcalico.org`, sehingga nama pendek `networkpolicy` bisa mengarah ke resource Calico. Selalu pakai nama lengkap `networkpolicies.networking.k8s.io` untuk memeriksa NetworkPolicy Kubernetes.
 
 ## Konvensi nama
 
