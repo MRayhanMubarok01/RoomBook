@@ -1,0 +1,26 @@
+Fase 2 verification, 2026-12-03
+
+Sumber: dokumentasi resmi Calico v3.33.1 untuk install policy-only di atas flannel.
+URL: https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel
+
+Manifest yang dipakai:
+  https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico-policy-only.yaml
+
+Sebelum apply:
+  CNI di cc2wk1 dan cc2wk2: 10-flannel.conflist
+  PodCIDR: cc2cp 10.244.0.0/24, cc2wk1 10.244.1.0/24, cc2wk2 10.244.2.0/24
+  Kernel: 7.0.0-44-generic dan 7.0.0-38-generic
+
+Hasil apply:
+  3 calico-node pod Running di cc2cp, cc2wk1, cc2wk2
+  calico-typha rollout success
+  calico-kube-controllers rollout success
+  CALICO_NETWORKING_BACKEND = none
+
+CNI setelah apply di kedua worker:
+  10-calico.conflist
+  10-flannel.conflist
+  calico-kubeconfig
+  Urutan alphabetik membuat 10-calico.conflist dipilih kubelet, sehingga WorkloadEndpoint dibuat untuk pod baru.
+
+Catatan: pod yang dibuat sebelum Calico tidak punya WorkloadEndpoint. Pod roombook-web akan dihapus dan dibuat ulang sebagai bagian dari Fase 3 agar policy berlaku.
