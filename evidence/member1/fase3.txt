@@ -1,0 +1,35 @@
+Fase 3 verification, 2026-12-03
+
+Apply dari cc2:
+  namespace/roombook created
+  secret/roombook-db-secret created
+  deployment.apps/roombook-web created
+  service/roombook-web-svc created
+  networkpolicy.networking.k8s.io/roombook-db-allow-web created
+  rollout: deployment "roombook-web" successfully rolled out
+
+Pod:
+  roombook-web-5674955669-8htnj  1/1 Running  cc2wk2  10.244.2.29
+  roombook-web-5674955669-v4qw7  1/1 Running  cc2wk1  10.244.1.41
+
+Service:
+  roombook-web-svc ClusterIP 10.104.117.115 80/TCP
+
+Port-forward dari cc2:
+  perintah: kubectl -n roombook port-forward svc/roombook-web-svc 8080:80
+  curl http://127.0.0.1:8080 -> Served by Pod: roombook-web-5674955669-v4qw7
+  Catatan: kubectl port-forward ke Service memilih satu pod, jadi tidak menunjukkan load balancing. Pembuktian load balancing dilakukan dari dalam kluster lewat Service.
+
+Load balancing lewat Service, 10 request dari pod roombook-web-5674955669-8htnj ke http://roombook-web-svc:
+  8htnj
+  v4qw7
+  v4qw7
+  8htnj
+  8htnj
+  v4qw7
+  8htnj
+  v4qw7
+  8htnj
+  8htnj
+
+Kesimpulan: 2 pod berada di 2 worker berbeda. Service mendistribusikan request ke kedua pod.
