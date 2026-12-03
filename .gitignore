@@ -7,5 +7,6 @@ kubeconfig-*.yaml
 __pycache__/
 *.pyc
 .ruff_cache/
+.tmp/
 .venv/
 node_modules/
