@@ -2,7 +2,7 @@
 
 Aplikasi web untuk reservasi peralatan laboratorium. Frontend dan API berjalan dalam satu container ringan. Data disimpan di MariaDB dengan volume persisten, dan seluruh komponen dijalankan di Kubernetes.
 
-## Tumpukan
+## Stack
 
 - Python FastAPI dengan HTML yang dirender di server
 - Tailwind CSS
