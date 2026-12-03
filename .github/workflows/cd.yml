@@ -1,0 +1,31 @@
+name: CD
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type APPLY to deploy
+        required: true
+        default: ""
+
+jobs:
+  deploy:
+    if: github.actor == 'NiskoDT' && inputs.confirm == 'APPLY'
+    runs-on:
+      - self-hosted
+      - linux
+      - cc2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply cluster manifests
+        run: |
+          kubectl apply -f k8s/00-namespace.yaml
+          # Secret is managed manually; the repo copy is only a placeholder.
+          for manifest in k8s/02-deployment-web.yaml k8s/03-service-web.yaml k8s/04-networkpolicy.yaml; do
+            kubectl apply -f "$manifest"
+          done
+      - name: Verify rollout
+        run: |
+          kubectl -n roombook rollout status deployment/roombook-web --timeout=180s
+          kubectl -n roombook get pods -o wide
+          kubectl -n roombook get networkpolicies.networking.k8s.io
