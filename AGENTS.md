@@ -30,7 +30,7 @@ Status collaborator saat ini:
 - `Rasyid02` aktif sebagai Anggota 2 dengan izin write.
 - Username GitHub Anggota 3 dan Anggota 4 masih diperlukan.
 
-Sementara `kubectl` belum terpasang di `cc2`, jalankan perintah kluster dari `cc2cp`.
+`kubectl` v1.37.1 sudah terpasang di `cc2`. Kubeconfig memakai ServiceAccount `roombook-deployer`. Perintah kluster dijalankan langsung dari `cc2`.
 
 ## Kerja parallel tanpa saling menimpa
 
@@ -111,11 +111,17 @@ ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new ifcc2@cc2cp 'kubectl ge
 
 Kluster: Kubernetes v1.37.1, runtime `containerd`, CNI `flannel` dengan CIDR `10.244.0.0/24`, StorageClass `local-path`.
 
-Flannel tidak menegakkan `NetworkPolicy`. Rencana enforcement memakai Calico mode `policy-only` di atas flannel.
+Flannel tidak menegakkan `NetworkPolicy`. Calico `policy-only` v3.33.1 sudah terpasang di atas flannel dengan `CALICO_NETWORKING_BACKEND=none`.
+
+Manifest upstream kurang satu rule RBAC, jadi `calico-cni-plugin` tidak bisa membaca `clusterinformations` dan pod lama macet di `Terminating`. Rule sudah ditambahkan dengan:
+
+```bash
+kubectl patch clusterrole calico-cni-plugin --type=json -p '[{"op":"add","path":"/rules/-","value":{"apiGroups":["crd.projectcalico.org"],"resources":["clusterinformations"],"verbs":["get","list","watch"]}}]'
+```
 
 ## Perintah kubectl yang sering dipakai
 
-Jalankan dari `cc2` setelah `kubectl` tersedia di sana. Jika belum, pakai `cc2cp` sementara.
+Jalankan dari `cc2`.
 
 ```bash
 kubectl get nodes -o wide
