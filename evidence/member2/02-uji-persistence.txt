@@ -1,0 +1,15 @@
+=== Tahap A: Insert Record Uji dan Catat UID Pod Lama ===
+Pod Lama: roombook-db-0 | UID: ecebb7f0-8dc9-4f30-9400-73ec26f63790 | Node: cc2wk2
+id	user_id	equipment_id	time_slot	purpose	status
+1	2	3	08:00 - 10:00	Praktikum Simulasi Awal	active
+2	2	1	10:00 - 12:00	UJI-PERSISTENCE-UAS	active
+
+=== Tahap B: Hapus Pod roombook-db-0 untuk Simulasi Penggantian Pod ===
+pod "roombook-db-0" deleted from roombook-db-test namespace
+pod/roombook-db-0 condition met
+Pod Baru: roombook-db-0 | UID: 53841dad-e5bc-4c6a-be74-cbab33359866 | Node: cc2wk2
+
+=== Tahap C: Baca Ulang Data dari Pod Baru ===
+id	user_id	equipment_id	time_slot	purpose	status
+1	2	3	08:00 - 10:00	Praktikum Simulasi Awal	active
+2	2	1	10:00 - 12:00	UJI-PERSISTENCE-UAS	active

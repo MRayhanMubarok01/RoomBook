@@ -1,0 +1,30 @@
+=== Verifikasi PVC, PV, StatefulSet, Pod, dan Service (2026-12-07) ===
+NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/pvc-roombook-db   Bound    pvc-0161cc9a-7812-4277-bad2-86b5e28340cd   1Gi        RWO            local-path     <unset>                 11m   Filesystem
+
+NAME                                                        CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                               STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE   VOLUMEMODE
+persistentvolume/pvc-0161cc9a-7812-4277-bad2-86b5e28340cd   1Gi        RWO            Delete           Bound    roombook-db-test/pvc-roombook-db    local-path     <unset>                          11m   Filesystem
+persistentvolume/pvc-1d53de2e-c8e2-4e8a-929f-4a126495bb8f   4Gi        RWO            Delete           Bound    saas-lab/data-nextcloud-mariadb-0   local-path     <unset>                          52d   Filesystem
+persistentvolume/pvc-c6c0a5f5-ec1a-4eab-8abe-413b729b7fc6   8Gi        RWO            Delete           Bound    saas-lab/nextcloud-nextcloud        local-path     <unset>                          52d   Filesystem
+
+NAME                           READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/roombook-db   1/1     11m   mariadb      docker.io/bitnamilegacy/mariadb:11.4.6-debian-12-r0
+
+NAME                READY   STATUS    RESTARTS   AGE   IP            NODE     NOMINATED NODE   READINESS GATES
+pod/roombook-db-0   1/1     Running   0          11m   10.244.2.11   cc2wk2   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/roombook-db-svc   ClusterIP   10.107.245.98   <none>        3306/TCP   11m   app=roombook-db
+
+=== Verifikasi Tabel dan Data Seed init.sql ===
+Tables_in_roombook_db
+bookings
+equipments
+users
+id	username	full_name	role	is_verified
+1	admin_lab	Admin Laboratorium FIK	admin	1
+2	mhs_budi	Budi Santoso	user	1
+id	code	name	status
+1	FIK LAB-201	Laboratorium Rekayasa Perangkat Lunak	available
+2	FIK LAB-302	Laboratorium Jaringan & Cloud	available
+3	FIK LAB-401	Laboratorium Multimedia & IoT	reserved

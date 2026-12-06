@@ -1,0 +1,11 @@
+=== Tahap A: Dump Database ke Berkas SQL ===
+-rw-rw-r-- 1 ifcc2 ifcc2 4.8K Dec  6 19:49 /tmp/backup-roombook-test.sql
+
+=== Tahap B: Simulasi Hapus Data Booking Uji ===
+id	user_id	equipment_id	time_slot	purpose	status
+1	2	3	08:00 - 10:00	Praktikum Simulasi Awal	active
+
+=== Tahap C: Restore dari Berkas Backup dan Verifikasi ===
+id	user_id	equipment_id	time_slot	purpose	status
+1	2	3	08:00 - 10:00	Praktikum Simulasi Awal	active
+2	2	1	10:00 - 12:00	UJI-PERSISTENCE-UAS	active
