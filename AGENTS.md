@@ -41,6 +41,8 @@ Simpan keluaran perintah, tanggapan API, dan tangkapan layar di direktori eviden
 
 Sebelum membangun atau mengubah antarmuka, muat `antislop` dan `antislop-ui`. Sebelum menulis atau mengubah kode beserta komentarnya, muat `antislop` dan `antislop-code`. Untuk teks prose, muat `no-ai-slop`.
 
+Skill tersebut disertakan di repo pada `.agents/skills/`. OpenCode menemukannya otomatis. Jika agen lain tidak mendukung penemuan skill, baca berkas `SKILL.md` yang relevan langsung.
+
 Terapkan aturan inti jika skill tidak tersedia. Setiap keputusan visual, komentar, atau kalimat harus memiliki alasan yang dapat ditulis satu baris. Hapus dekorasi tanpa fungsi. Jangan memakai emoji, em dash, angka buatan, atau klaim tanpa bukti. Jalankan delivery gate sebelum menyerahkan hasil UI.
 
 Mode DURING dipakai saat membangun. Mode AFTER dipakai saat mengaudit hasil yang sudah ada. Ikuti mode yang dipilih pemilik sesi.
