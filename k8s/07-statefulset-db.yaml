@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: roombook-db
+  namespace: roombook
+  labels:
+    app: roombook-db
+spec:
+  serviceName: roombook-db-svc
+  replicas: 1
+  selector:
+    matchLabels:
+      app: roombook-db
+  template:
+    metadata:
+      labels:
+        app: roombook-db
+    spec:
+      securityContext:
+        fsGroup: 1001
+      containers:
+        - name: mariadb
+          image: docker.io/bitnamilegacy/mariadb:11.4.6-debian-12-r0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3306
+              name: mysql
+          env:
+            - name: MARIADB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: roombook-db-secret
+                  key: DB_ROOT_PASSWORD
+            - name: MARIADB_DATABASE
+              value: "roombook_db"
+            - name: MARIADB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: roombook-db-secret
+                  key: DB_USER
+            - name: MARIADB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: roombook-db-secret
+                  key: DB_PASS
+          volumeMounts:
+            - name: mariadb-storage
+              mountPath: /bitnami/mariadb
+            - name: init-sql-volume
+              mountPath: /docker-entrypoint-initdb.d
+          readinessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: mariadb-storage
+          persistentVolumeClaim:
+            claimName: pvc-roombook-db
+        - name: init-sql-volume
+          configMap:
+            name: roombook-db-init
