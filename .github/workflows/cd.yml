@@ -16,7 +16,7 @@ jobs:
       - linux
       - cc2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Apply cluster manifests
         run: |
           for manifest in $(find k8s -maxdepth 1 -name '*.yaml' | sort); do
