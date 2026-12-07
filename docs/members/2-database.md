@@ -4,6 +4,8 @@
 
 Merancang skema, seed data, konfigurasi MariaDB, Secret, PVC, StatefulSet, Service, serta prosedur backup dan restore.
 
+Sebelum menulis skrip SQL atau komentar, muat `antislop` dan `antislop-code`.
+
 ## Deliverable
 
 - `db/init.sql`

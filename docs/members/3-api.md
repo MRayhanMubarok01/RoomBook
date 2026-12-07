@@ -4,6 +4,8 @@
 
 Membangun REST API dan autentikasi dalam satu container bersama frontend. API menjadi satu-satunya jalan masuk ke data database.
 
+Sebelum menulis kode atau komentar, muat `antislop` dan `antislop-code`.
+
 ## Deliverable
 
 - `app/`

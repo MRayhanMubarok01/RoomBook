@@ -4,6 +4,8 @@
 
 Membangun antarmuka satu halaman yang menampilkan katalog alat, statistik, dan manajemen booking. UI memakai API dari Anggota 3 dan tidak mengakses database langsung.
 
+Sebelum mengerjakan UI, muat `antislop` dan `antislop-ui`. Jalankan delivery gate UI sebelum mengirim pull request.
+
 ## Deliverable
 
 - Template HTML dan aset frontend dalam `app/`

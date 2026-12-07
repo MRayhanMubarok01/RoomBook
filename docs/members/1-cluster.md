@@ -4,6 +4,8 @@
 
 Mengelola akses ke control plane, dua worker, dan bastion. Menyiapkan manifest namespace, workload web, service, kebijakan jaringan, serta alur CI/CD dan pemuatan image ke containerd.
 
+Sebelum menulis manifest atau komentar, muat `antislop` dan `antislop-code`.
+
 ## Deliverable
 
 - `k8s/00-namespace.yaml`
