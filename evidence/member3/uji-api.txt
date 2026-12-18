@@ -1,0 +1,67 @@
+# Perintah: USER_PASS=*** ADMIN_PASS=*** scripts/test-api.sh http://localhost:8080 (lokal, Docker)
+
+=== health dan readiness ===
+{"pod":"6d7ed3f1114b","status":"ok"}
+HTTP 200
+{"pod":"6d7ed3f1114b","status":"ready"}
+HTTP 200
+
+=== tanpa login (harus 401) ===
+{"pod":"6d7ed3f1114b","error":"Silakan login"}
+HTTP 401
+
+=== login user dan admin ===
+{"pod":"6d7ed3f1114b","user":{"username":"mhs_budi","full_name":"Budi Santoso","role":"user"}}
+HTTP 200
+{"pod":"6d7ed3f1114b","user":{"username":"admin_lab","full_name":"Admin Laboratorium FIK","role":"admin"}}
+HTTP 200
+
+=== user membuat booking (201) ===
+{"pod":"6d7ed3f1114b","booking":{"id":2,"equipment_id":1,"equipment":"FIK LAB-201","purpose":"UJI-API","status":"active","username":"mhs_budi","start_time":"2026-12-25T10:00","end_time":"2026-12-25T12:00"}}
+HTTP 201
+
+=== bentrok jadwal (409) ===
+{"pod":"6d7ed3f1114b","error":"Jadwal bentrok dengan booking lain"}
+HTTP 409
+
+=== admin membuat booking (201) ===
+{"pod":"6d7ed3f1114b","booking":{"id":3,"equipment_id":2,"equipment":"FIK LAB-302","purpose":"UJI-ADMIN","status":"active","username":"admin_lab","start_time":"2026-12-25T08:00","end_time":"2026-12-25T09:00"}}
+HTTP 201
+
+=== user mengubah booking admin (403) ===
+{"pod":"6d7ed3f1114b","error":"Bukan booking Anda"}
+HTTP 403
+
+=== user menghapus booking admin (403) ===
+{"pod":"6d7ed3f1114b","error":"Bukan booking Anda"}
+HTTP 403
+
+=== tukar ke alat dan jam yang bentrok (409) ===
+{"pod":"6d7ed3f1114b","error":"Jadwal bentrok dengan booking lain"}
+HTTP 409
+
+=== reschedule dan tukar alat (200) ===
+{"pod":"6d7ed3f1114b","booking":{"id":2,"equipment_id":2,"equipment":"FIK LAB-302","purpose":"UJI-API","status":"active","username":"mhs_budi","start_time":"2026-12-25T13:00","end_time":"2026-12-25T15:00"}}
+HTTP 200
+
+=== daftar alat dan statistik ===
+{"pod":"6d7ed3f1114b","items":[{"id":1,"code":"FIK LAB-201","name":"Laboratorium Rekayasa Perangkat Lunak","category":"Lab Komputer","status":"available","slots":[]},{"id":2,"code":"FIK LAB-302","name":"Laboratorium Jaringan & Cloud","category":"Lab Komputer","status":"reserved","slots":[{"start_time":"2026-12-25T13:00","end_time":"2026-12-25T15:00"},{"start_time":"2026-12-25T08:00","end_time":"2026-12-25T09:00"}]},{"id":3,"code":"FIK LAB-401","name":"Laboratorium Multimedia & IoT","category":"Lab Khusus","status":"reserved","slots":[{"start_time":"08:00","end_time":"10:00"}]}]}
+HTTP 200
+{"pod":"6d7ed3f1114b","total_equipment":3,"active_bookings":3,"utilization_rate":66.7,"per_equipment":[{"equipment_id":1,"code":"FIK LAB-201","active_bookings":0},{"equipment_id":2,"code":"FIK LAB-302","active_bookings":2},{"equipment_id":3,"code":"FIK LAB-401","active_bookings":1}],"database":"connected"}
+HTTP 200
+
+=== admin melihat semua booking ===
+{"pod":"6d7ed3f1114b","items":[{"id":3,"equipment_id":2,"equipment":"FIK LAB-302","purpose":"UJI-ADMIN","status":"active","username":"admin_lab","start_time":"2026-12-25T08:00","end_time":"2026-12-25T09:00"},{"id":2,"equipment_id":2,"equipment":"FIK LAB-302","purpose":"UJI-API","status":"active","username":"mhs_budi","start_time":"2026-12-25T13:00","end_time":"2026-12-25T15:00"},{"id":1,"equipment_id":3,"equipment":"FIK LAB-401","purpose":"Praktikum Simulasi Awal","status":"active","username":"mhs_budi","start_time":"08:00","end_time":"10:00"}]}
+HTTP 200
+
+=== admin membatalkan booking user (200) ===
+{"pod":"6d7ed3f1114b","booking":{"id":2,"equipment_id":2,"equipment":"FIK LAB-302","purpose":"UJI-API","status":"cancelled","username":"mhs_budi","start_time":"2026-12-25T13:00","end_time":"2026-12-25T15:00"}}
+HTTP 200
+{"pod":"6d7ed3f1114b","booking":{"id":3,"equipment_id":2,"equipment":"FIK LAB-302","purpose":"UJI-ADMIN","status":"cancelled","username":"admin_lab","start_time":"2026-12-25T08:00","end_time":"2026-12-25T09:00"}}
+HTTP 200
+
+=== logout lalu akses lagi (401) ===
+{"pod":"6d7ed3f1114b","status":"logged out"}
+HTTP 200
+{"pod":"6d7ed3f1114b","error":"Silakan login"}
+HTTP 401
